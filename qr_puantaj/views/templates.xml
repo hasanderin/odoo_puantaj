@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="layout" name="QR Puantaj Layout">
+        <t t-out="'&lt;!DOCTYPE html&gt;'"/>
+        <html lang="tr">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <title>Personel Giriş / Çıkış</title>
+                <style>
+                    *{box-sizing:border-box}
+                    body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f2f4f7;color:#1d2433}
+                    .card{max-width:420px;margin:6vh auto;background:#fff;border-radius:14px;padding:28px 22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+                    h1{font-size:22px;margin:0 0 4px;text-align:center}
+                    .clock{text-align:center;font-size:40px;font-weight:700;margin:8px 0 20px;letter-spacing:1px}
+                    label{display:block;font-size:14px;margin:14px 0 6px;color:#555}
+                    select,input{width:100%;font-size:18px;padding:12px;border:1px solid #ccd2dc;border-radius:10px;background:#fff}
+                    button{width:100%;margin-top:22px;font-size:20px;padding:15px;border:0;border-radius:10px;background:#714b67;color:#fff;font-weight:600}
+                    .msg{padding:14px;border-radius:10px;margin-bottom:6px;font-size:16px;text-align:center}
+                    .ok{background:#e3f6e8;color:#14662f}.err{background:#fdecec;color:#a32020}.warn{background:#fff6dd;color:#7a5800}
+                </style>
+            </head>
+            <body>
+                <div class="card"><t t-out="0"/></div>
+            </body>
+        </html>
+    </template>
+
+    <template id="page" name="QR Puantaj Sayfası">
+        <t t-call="qr_puantaj.layout">
+            <h1>Personel Giriş / Çıkış</h1>
+            <div class="clock" id="clock">--:--</div>
+            <div t-if="message" t-attf-class="msg #{level}"><t t-esc="message"/></div>
+            <form method="post" action="/puantaj" id="f" autocomplete="off">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <label for="employee_id">Adınız</label>
+                <select name="employee_id" id="employee_id" required="required">
+                    <option value="">Seçiniz...</option>
+                    <t t-foreach="employees" t-as="e">
+                        <option t-att-value="e.id" t-att-selected="'selected' if e.id == employee_id else None"><t t-esc="e.name"/></option>
+                    </t>
+                </select>
+                <label for="pin">PIN</label>
+                <input type="password" name="pin" id="pin" inputmode="numeric" pattern="[0-9]*" required="required" autocomplete="off"/>
+                <button type="submit" id="b">Giriş / Çıkış</button>
+            </form>
+            <script>
+                (function(){
+                    var c=document.getElementById('clock');
+                    function t(){var d=new Date();c.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+                    t();setInterval(t,10000);
+                    var s=document.getElementById('employee_id');
+                    try{ if(!s.value){var v=localStorage.getItem('qr_puantaj_emp'); if(v){s.value=v;}} }catch(e){}
+                    document.getElementById('f').addEventListener('submit',function(){
+                        try{localStorage.setItem('qr_puantaj_emp',s.value);}catch(e){}
+                        var b=document.getElementById('b');b.disabled=true;b.textContent='Kaydediliyor...';
+                    });
+                    if(window.history &amp;&amp; history.replaceState){history.replaceState(null,'','/puantaj');}
+                    if(s.value){document.getElementById('pin').focus();}
+                })();
+            </script>
+        </t>
+    </template>
+
+    <template id="denied" name="QR Puantaj Erişim Yok">
+        <t t-call="qr_puantaj.layout">
+            <h1>Erişim yok</h1>
+            <div class="msg err">Bu sayfaya yalnızca şirket ağından erişilebilir.<br/>Ofis Wi-Fi'ına bağlı olduğunuzdan emin olun.</div>
+            <p style="text-align:center;color:#888;font-size:13px">IP: <t t-esc="ip"/></p>
+        </t>
+    </template>
+</odoo>
