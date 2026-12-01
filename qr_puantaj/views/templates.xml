@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="layout" name="QR Puantaj Layout">
-        <t t-out="'&lt;!DOCTYPE html&gt;'"/>
         <html lang="tr">
             <head>
                 <meta charset="utf-8"/>

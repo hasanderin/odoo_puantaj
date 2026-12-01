@@ -23,7 +23,10 @@ class QrPuantaj(http.Controller):
         return request.httprequest.remote_addr or ""
 
     def _ip_allowed(self):
-        raw = request.env["ir.config_parameter"].sudo().get_param("qr_puantaj.allowed_ips") or ""
+        ICP = request.env["ir.config_parameter"].sudo()
+        if not ICP.get_param("qr_puantaj.ip_restrict"):
+            return True  # kısıtlama kapalı: herkese açık
+        raw = ICP.get_param("qr_puantaj.allowed_ips") or ""
         nets = []
         for part in raw.replace(";", ",").replace("\n", ",").split(","):
             part = part.strip()

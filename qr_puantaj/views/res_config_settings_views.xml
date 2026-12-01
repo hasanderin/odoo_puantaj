@@ -9,12 +9,19 @@
                 <h2>QR Puantaj</h2>
                 <div class="row mt16 o_settings_container">
                     <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="qr_puantaj_ip_restrict"/>
+                        </div>
                         <div class="o_setting_right_pane">
-                            <label for="qr_puantaj_allowed_ips"/>
+                            <label for="qr_puantaj_ip_restrict"/>
                             <div class="text-muted">
-                                /puantaj sayfasına yalnızca bu IP'lerden erişilir (örn. 85.105.1.2, 192.168.1.0/24).
+                                Açıksa /puantaj sayfası yalnızca izinli IP'lerden kullanılabilir.
                             </div>
-                            <field name="qr_puantaj_allowed_ips" placeholder="85.105.1.2, 192.168.1.0/24"/>
+                            <div class="mt8" attrs="{'invisible': [('qr_puantaj_ip_restrict', '=', False)]}">
+                                <label for="qr_puantaj_allowed_ips" class="o_light_label"/>
+                                <field name="qr_puantaj_allowed_ips" placeholder="85.105.1.2, 78.180.10.5, 192.168.1.0/24"/>
+                                <div class="text-muted small">Birden fazla IP'yi virgülle ayırın.</div>
+                            </div>
                         </div>
                     </div>
                 </div>

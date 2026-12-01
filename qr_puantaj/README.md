@@ -5,7 +5,7 @@ Login gerektirmeyen `/puantaj` sayfası: personel adını seçer, PIN girer, gir
 ## Kurulum
 1. `qr_puantaj` klasörünü addons yoluna kopyalayın, Odoo'yu yeniden başlatın.
 2. Uygulamalar → Uygulama listesini güncelle → "QR Puantaj" → Kur.
-3. Puantaj → Yapılandırma → Ayarlar → **QR Puantaj İzinli IP'ler** alanına ofis dış IP'sini yazın (boşsa sayfa kapalıdır).
+3. (İsteğe bağlı) Puantaj → Yapılandırma → Ayarlar → **QR Puantaj IP Kısıtlaması**'nı açıp izinli IP'leri virgülle yazın. Kapalıyken sayfa her yerden açılır; açık ve liste boşken kimseye açılmaz.
 4. Personel kartı → HR Settings sekmesi → PIN tanımlayın (PIN'i olmayan personel listede görünmez).
 5. QR'ı `https://<alan-adı>/puantaj` adresine göre üretip kapıya asın.
 
